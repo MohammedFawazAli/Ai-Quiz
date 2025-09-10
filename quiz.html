@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Quiz Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Quiz Page Specific Styling */
+    .quiz-box {
+      text-align: center;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      margin: 15px 0;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      resize: none;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      background: #4facfe;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      background: #1a73e8;
+    }
+
+    .quiz-output {
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    .quiz-output h3 {
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .question {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    }
+
+    .question p {
+      font-weight: 600;
+    }
+
+    .question label {
+      display: block;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <!-- Navbar -->
+    <div class="navbar">
+      <a href="dashboard.html">🏠 Home</a>
+      <a href="quiz.html">📝 Quiz Generator</a>
+      <a href="results.html">📊 Results</a>
+      <a href="login.html">🚪 Logout</a>
+    </div>
+
+    <!-- Quiz Container -->
+    <div class="container quiz-box">
+      <h2>AI Quiz Generator 🤖</h2>
+      <p>Paste your notes or a topic below, and let AI create a quiz for you!</p>
+
+      <textarea id="notesInput" placeholder="Paste your notes or enter a topic..."></textarea>
+      <br>
+      <button class="btn" onclick="generateQuiz()">Generate Quiz</button>
+
+      <div class="quiz-output" id="quizOutput"></div>
+    </div>
+  </div>
+
+  <script>
+    function generateQuiz() {
+      const notes = document.getElementById("notesInput").value.trim();
+      const output = document.getElementById("quizOutput");
+
+      if (!notes) {
+        output.innerHTML = "<p style='color:red;'>⚠️ Please enter notes or a topic first!</p>";
+        return;
+      }
+
+      // Demo quiz – in real project, replace with AI/Backend call
+      const quiz = [
+        {
+          question: "What is the main idea of your topic?",
+          options: ["Definition", "History", "Applications", "Examples"]
+        },
+        {
+          question: "Why is this topic important?",
+          options: ["Practical use", "Theoretical value", "Both", "Not sure"]
+        },
+        {
+          question: "Which of the following relates to your notes?",
+          options: ["Concept A", "Concept B", "Concept C", "All of the above"]
+        }
+      ];
+
+      let quizHTML = "<h3>Generated Quiz:</h3>";
+      quiz.forEach((q, index) => {
+        quizHTML += `<div class="question">
+          <p>Q${index + 1}. ${q.question}</p>`;
+        q.options.forEach(opt => {
+          quizHTML += `<label><input type="radio" name="q${index}"> ${opt}</label>`;
+        });
+        quizHTML += "</div>";
+      });
+
+      output.innerHTML = quizHTML;
+    }
+  </script>
+</body>
+</html>
